@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Boutique Payment</title>
+<link rel="stylesheet" href="/static/style.css">
+
+<style>
+
+.payment-box{
+width:400px;
+margin:auto;
+margin-top:100px;
+background:white;
+padding:40px;
+border-radius:10px;
+box-shadow:0 0 15px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+.payment-box h2{
+margin-bottom:20px;
+}
+
+.payment-box p{
+font-size:18px;
+margin:10px 0;
+}
+
+.payment-box button{
+background:#e91e63;
+color:white;
+border:none;
+padding:12px 25px;
+border-radius:5px;
+font-size:16px;
+cursor:pointer;
+}
+
+.payment-box button:hover{
+background:#c2185b;
+}
+
+</style>
+
+</head>
+
+<body class="login-bg">
+
+<div class="payment-box">
+
+<h2>Payment Page</h2>
+
+<p><b>Order ID:</b> {{orderid}}</p>
+
+<p><b>UPI ID:</b> boutique@upi</p>
+
+<div class="upi-buttons">
+
+<button type="button" class="pay-btn" onclick="selectPay(this)">Google Pay</button>
+
+<button type="button" class="pay-btn" onclick="selectPay(this)">PhonePe</button>
+
+<button type="button" class="pay-btn" onclick="selectPay(this)">Paytm</button>
+
+</div>
+
+<form action="/confirm_payment" method="post">
+
+<input type="hidden" name="orderid" value="{{orderid}}">
+
+<button type="submit">Confirm Payment</button>
+
+
+</form>
+
+</div>
+<script>
+
+function selectPay(button){
+
+let buttons=document.querySelectorAll(".pay-btn");
+
+buttons.forEach(btn=>{
+btn.classList.remove("selected");
+});
+
+button.classList.add("selected");
+
+}
+
+</script>
+
+</body>
+
+</html>

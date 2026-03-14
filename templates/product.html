@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>{{product}}</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body class="product-bg">
+
+<div class="product-page">
+
+<img src="{{image}}" class="product-preview">
+
+<div class="product-form">
+
+<h2>Customize Your {{product}}</h2>
+
+<form action="/submit_design" method="post" enctype="multipart/form-data">
+
+<input type="hidden" name="product" value="{{product}}">
+
+<input type="text" name="name" placeholder="Customer Name" required>
+
+<input type="text" name="phone" placeholder="Phone Number" required>
+<input type="text" name="address" placeholder="Address" required>
+
+<textarea name="description" placeholder="Describe your design"></textarea>
+
+<label>Upload Your Design</label>
+<input type="file" name="design" accept="image/*" onchange="previewImage(event)">
+<img id="preview" class="design-img" style="display:none;">
+<button type="submit">Submit Design</button>
+
+</form>
+</div>
+</div>
+
+<div class="extra-buttons">
+
+<a href="/customer" class="back-btn">← Back to Products</a>
+
+<a href="/track" class="track-btn">Track Your Order</a>
+
+</div>
+
+<h2 class="explore-title">✨ Explore More Options ✨</h2>
+<div class="products">
+
+<a href="/product/classic_suit">
+<div class="card">
+<img src="/static/images/dress1.jpg">
+<h3>Classic Suit</h3>
+<p>₹2500</p>
+</div>
+</a>
+
+<a href="/product/blazer">
+<div class="card">
+<img src="/static/images/dress2.jpg">
+<h3>Formal Blazer</h3>
+<p>₹3200</p>
+</div>
+</a>
+
+<a href="/product/sherwani">
+<div class="card">
+<img src="/static/images/dress3.jpg">
+<h3>Wedding Sherwani</h3>
+<p>₹4500</p>
+</div>
+</a>
+<a href="/product/traditional chinese">
+<div class="card">
+<img src="/static/images/dress4.jpg">
+<h3>traditional chinese</h3>
+<p>₹5000</p>
+</div>
+</a>
+
+<a href="/product/warrior set">
+<div class="card">
+<img src="/static/images/dress5.jpg">
+<h3>warrior set</h3>
+<p>₹4200</p>
+</div>
+</a>
+
+<a href="/product/lehenga">
+<div class="card">
+<img src="/static/images/dress6.jpg">
+<h3>lehenga</h3>
+<p>₹2800</p>
+</div>
+</a>
+
+<a href="/product/indo-western">
+<div class="card">
+<img src="/static/images/dress7.jpg">
+<h3>indo-western</h3>
+<p>₹4600</p>
+</div>
+</a>
+<a href="/product/kurta_set">
+<div class="card">
+<img src="/static/images/dress8.jpg">
+<h3>Designer Kurta</h3>
+<p>₹2200</p>
+</div>
+</a>
+
+<a href="/product/party_blazer">
+<div class="card">
+<img src="/static/images/dress9.jpg">
+<h3>Party Blazer</h3>
+<p>₹3500</p>
+</div>
+</a>
+
+</div>
+<script>
+function previewImage(event){
+
+var reader = new FileReader();
+
+reader.onload = function(){
+var output = document.getElementById('preview');
+output.src = reader.result;
+output.style.display = "block";
+}
+
+reader.readAsDataURL(event.target.files[0]);
+
+}
+</script>
+
+</body>
+</html>

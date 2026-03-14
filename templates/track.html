@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Track Order</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body class="payment-bg">
+
+<div class="payment-box">
+
+<h2>Track Your Order</h2>
+
+<form action="/track" method="post">
+<input type="text" name="phone" placeholder="Enter Phone Number" required>
+
+<button type="submit">Track Order</button>
+</form>
+
+{% if orders %}
+
+<h3>Your Orders</h3>
+
+<table class="admin-table">
+<tr>
+<th>Order ID</th>
+<th>Description</th>
+<th>Payment</th>
+<th>Final Dress</th>
+</tr>
+
+{% for order in orders %}
+
+<tr>
+<td>{{order[6]}}</td>
+<td>{{order[4]}}</td>
+<td>{{order[7]}}</td>
+
+<td>
+{% if order[8] %}
+<img src="/static/images/{{order[8]}}" width="120">
+{% else %}
+Not Ready
+{% endif %}
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>

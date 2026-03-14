@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body class="admin-bg">
+
+<div class="admin-container">
+
+<h1>Admin Order Dashboard</h1>
+
+<table class="admin-table">
+
+<tr>
+<th>Name</th>
+<th>Phone</th>
+<th>Address</th>
+<th>description</th>
+<th>Design</th>
+<th>Order ID</th>
+<th>Payment</th>
+<th>Final Dress</th>
+</tr>
+
+{% for order in orders %}
+
+<tr>
+
+<td>{{order[1]}}</td>
+<td>{{order[2]}}</td>
+<td>{{order[5]}}</td>
+<td>{{order[3]}}</td>
+
+
+<td>
+{% if order[4] %}
+<img src="/static/images/{{order[4]}}" class="design-img" onclick="openImage(this.src)">
+{% else %}
+No Design
+{% endif %}
+</td>
+
+<td>{{order[6]}}</td>
+
+<td>
+{% if order[7] == "Confirmed" %}
+<span class="paid">Confirmed</span>
+{% else %}
+<span class="pending">Pending</span>
+{% endif %}
+</td>
+<td>
+<form action="/upload_final" method="post" enctype="multipart/form-data">
+<input type="hidden" name="order_id" value="{{order[6]}}">
+<input type="file" name="final_design">
+<button type="submit">Upload Final</button>
+</form>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+<div id="imageModal" class="modal" onclick="closeImage()">
+<img id="modalImg">
+</div>
+
+<script>
+function openImage(src){
+document.getElementById("imageModal").style.display="flex";
+document.getElementById("modalImg").src=src;
+}
+
+function closeImage(){
+document.getElementById("imageModal").style.display="none";
+}
+</script>
+
+</body>
+</html>

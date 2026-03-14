@@ -3,7 +3,7 @@ from flask import Flask, render_template, request, redirect
 import psycopg2
 import psycopg2.extras
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder="../templates", static_folder="../static")
 
 def get_db():
     DATABASE_URL = os.environ.get('DATABASE_URL')

@@ -64,7 +64,9 @@ def submit_design():
     file = request.files['design']
     filename = file.filename
 
-    file.save(os.path.join("static/images", filename))
+    # Save to /tmp/images for Vercel
+    os.makedirs('/tmp/images', exist_ok=True)
+    file.save(os.path.join('/tmp/images', filename))
 
     # generate order id
     orderid = random.randint(1000,9999)
@@ -138,9 +140,9 @@ def upload_final():
 
     filename = file.filename
 
-    file_path = os.path.join("static", "images", filename)
-
-    file.save(file_path)
+    # Save to /tmp/images for Vercel
+    os.makedirs('/tmp/images', exist_ok=True)
+    file.save(os.path.join('/tmp/images', filename))
 
     conn = get_db()
     cursor = conn.cursor()
@@ -154,6 +156,11 @@ def upload_final():
     conn.close()
 
     return redirect("/admin")
+
+
+@app.route('/uploaded/<filename>')
+def uploaded_file(filename):
+    return send_from_directory('/tmp/images', filename)
 
 
 if __name__ == "__main__":
